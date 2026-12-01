@@ -180,6 +180,7 @@ function startGame(username: string, token: string): void {
 currentGame = createGame(username, token, selectedDifficulty);
 }
 
+
 function restartGame(): void {
   if (currentGame) {
     currentGame.destroy(true);
@@ -194,8 +195,11 @@ function restartGame(): void {
   sessionStorage.removeItem('token');
   sessionStorage.removeItem('username');
 
-  showLogin();
+ 
+showLogin();
+
 }
+
 
 (window as any).restartGame = restartGame;
 function returnToMainMenu(): void {
@@ -326,6 +330,7 @@ loginBtn.addEventListener('click', async () => {
 // Register
 registerBtn.addEventListener('click', async () => {
   const username = registerUsername.value.trim();
+
   const password = registerPassword.value;
 
   errorText.textContent = '';
@@ -378,4 +383,11 @@ registerPassword.addEventListener('keydown', (event) => {
   }
 });
 
-showLogin();
+const savedToken = sessionStorage.getItem('token');
+const savedUsername = sessionStorage.getItem('username');
+
+if (savedToken && savedUsername) {
+  showMainMenu(savedUsername);
+} else {
+  showLogin();
+}
